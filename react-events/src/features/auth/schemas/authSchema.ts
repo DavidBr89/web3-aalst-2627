@@ -5,7 +5,8 @@ export const loginSchema = z.object({
   password: z.string().nonempty("Wachtwoord mag niet leeg zijn."),
 });
 
-export type LoginSchema = z.infer<typeof loginSchema>;
+export type LoginSchema = z.input<typeof loginSchema>;
+export type LoginCredentials = z.output<typeof loginSchema>;
 
 export const registerSchema = z
   .object({
@@ -16,4 +17,8 @@ export const registerSchema = z
   .refine((data) => data.password === data.confirmPassword, {
     path: ["confirmPassword"],
     error: "Wachtwoorden moeten overeen komen",
-  });
+  })
+  .transform(({ email, password }) => ({ email, password }));
+
+export type RegisterSchema = z.input<typeof registerSchema>;
+export type RegisterCredentials = z.output<typeof registerSchema>;

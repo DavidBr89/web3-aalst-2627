@@ -1,12 +1,16 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { loginSchema, type LoginSchema } from "../schemas/authSchema";
+import {
+  loginSchema,
+  type LoginCredentials,
+  type LoginSchema,
+} from "../schemas/authSchema";
 
 const LoginPage = () => {
   const { register, handleSubmit, formState } = useForm<
     LoginSchema,
     unknown,
-    LoginSchema
+    LoginCredentials
   >({
     defaultValues: {
       email: "",
@@ -16,7 +20,9 @@ const LoginPage = () => {
     mode: "onBlur",
   });
 
-  const onSubmit = (data: LoginSchema) => {
+  const onSubmit = (data: LoginCredentials) => {
+    console.log(data);
+
     //    POST naar localhost:3000
   };
 
