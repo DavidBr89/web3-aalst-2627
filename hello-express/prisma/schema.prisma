@@ -11,3 +11,40 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id            Int            @id @default(autoincrement())
+  email         String         @unique
+  role          Role           @default(USER)
+  password      String         @db.VarChar(100)
+  registrations Registration[]
+
+  @@map("users")
+}
+
+model Event {
+  id             Int            @id @default(autoincrement())
+  title          String
+  startsAt       DateTime       @default(now())
+  capacity       Int
+  availableSeats Int?
+  registrations  Registration[]
+
+  @@map("events")
+}
+
+model Registration {
+  id      Int   @id @default(autoincrement())
+  userId  Int
+  eventId Int
+  user    User  @relation(fields: [userId], references: [id])
+  event   Event @relation(fields: [eventId], references: [id])
+
+  @@unique([userId, eventId])
+  @@map("registrations")
+}

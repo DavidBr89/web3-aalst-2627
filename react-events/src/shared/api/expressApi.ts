@@ -1,5 +1,6 @@
 import Axios from "axios";
 
 export const expressApi = Axios.create({
-  baseURL: "http://localhost:3000",
+  baseURL: "http://localhost:3000/api",
+  withCredentials: true,
 });

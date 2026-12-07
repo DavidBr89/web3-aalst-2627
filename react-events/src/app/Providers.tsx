@@ -10,6 +10,7 @@ import FavoritesPage from "../features/favorites/pages/FavoritesPage";
 import RootLayout from "../shared/layout/RootLayout";
 import LoginPage from "../features/auth/pages/LoginPage";
 import RegisterPage from "../features/auth/pages/RegisterPage";
+import ProtectedRoute from "../shared/components/ProtectedRoute";
 
 const queryClient = new QueryClient({});
 
@@ -26,7 +27,11 @@ const browserRouter = createBrowserRouter([
         children: [
           {
             index: true,
-            element: <EventsPage />,
+            element: (
+              <ProtectedRoute>
+                <EventsPage />
+              </ProtectedRoute>
+            ),
           },
           {
             path: ":id",
