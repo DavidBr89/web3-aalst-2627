@@ -8,6 +8,7 @@ import EventsDetailPage from "../features/events/pages/EventsDetailPage";
 import FavoritesProvider from "../features/events/context/FavoritesProvider";
 import FavoritesPage from "../features/favorites/pages/FavoritesPage";
 import RootLayout from "../shared/layout/RootLayout";
+import LoginPage from "../features/auth/pages/LoginPage";
 
 const queryClient = new QueryClient({});
 
@@ -45,6 +46,10 @@ const browserRouter = createBrowserRouter([
         element: <ContactPage />,
       },
     ],
+  },
+  {
+    path: "login",
+    element: <LoginPage />,
   },
   // {
   //   path: "/admin",
