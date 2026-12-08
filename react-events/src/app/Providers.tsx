@@ -11,6 +11,7 @@ import RootLayout from "../shared/layout/RootLayout";
 import LoginPage from "../features/auth/pages/LoginPage";
 import RegisterPage from "../features/auth/pages/RegisterPage";
 import ProtectedRoute from "../shared/components/ProtectedRoute";
+import AuthProvider from "../features/auth/context/AuthProvider";
 
 const queryClient = new QueryClient({});
 
@@ -72,7 +73,9 @@ const Providers = () => {
   return (
     <FavoritesProvider>
       <QueryClientProvider client={queryClient}>
-        <RouterProvider router={browserRouter} />
+        <AuthProvider>
+          <RouterProvider router={browserRouter} />
+        </AuthProvider>
       </QueryClientProvider>
     </FavoritesProvider>
   );

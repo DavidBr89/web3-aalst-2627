@@ -5,9 +5,8 @@ import {
   type LoginCredentials,
   type LoginSchema,
 } from "../schemas/authSchema";
-import { login } from "../api/auth";
-import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
+import { useAuth } from "../hooks/useAuth";
 
 const LoginPage = () => {
   const { register, handleSubmit, formState } = useForm<
@@ -25,19 +24,12 @@ const LoginPage = () => {
 
   const navigate = useNavigate();
 
-  const mutation = useMutation({
-    mutationKey: ["login"],
-    mutationFn: login,
-    onSuccess: () => {
-      navigate("/events", { replace: true });
-    },
-  });
+  const { loginMutation } = useAuth();
 
   const onSubmit = (data: LoginCredentials) => {
-    console.log(data);
-
-    //    POST naar localhost:3000
-    mutation.mutate(data);
+    loginMutation.mutate(data, {
+      onSuccess: () => navigate("/events", { replace: true }),
+    });
   };
 
   return (
