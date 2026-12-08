@@ -21,7 +21,7 @@ model User {
   id            Int            @id @default(autoincrement())
   email         String         @unique
   role          Role           @default(USER)
-  password      String         @db.VarChar(100)
+  password      String         @db.VarChar(255)
   registrations Registration[]
 
   @@map("users")
